@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { width: 340px; }
+  .receta { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 9px 10px; margin-bottom: 6px; }
+  .receta .ic { font-size: 18px; width: 24px; text-align: center; }
+  .receta small { display: block; color: var(--muted); }
+  pre { white-space: pre-wrap; word-break: break-word; background: #11121a; padding: 8px; border-radius: 8px; max-height: 140px; overflow: auto; font: 12px system-ui; margin: 6px 0 0; }
+</style></head>
+<body>
+  <header><h1>🔀 Pasador de Datos</h1></header>
+  <main>
+    <div id="lista"></div>
+    <div class="card" id="resultado" hidden><div class="row"><b id="resTit"></b><span class="ok small" id="resOk"></span></div><pre id="resTxt"></pre></div>
+    <div class="row"><button id="nueva">🎯 Nueva receta desde esta página</button><button id="admin">⚙</button></div>
+  </main>
+  <script src="motor.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

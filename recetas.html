@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Mis recetas · Pasador de Datos</title><link rel="stylesheet" href="style.css">
+<style>
+  body { max-width: 860px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .receta { padding: 16px; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 60px 1fr 1fr; gap: 8px; }
+  label { font-size: 12px; color: var(--muted); display: block; margin: 10px 0 4px; }
+  .campo { display: grid; grid-template-columns: 1fr 2fr 110px 30px; gap: 6px; margin-bottom: 6px; }
+  .comp { display: grid; grid-template-columns: 1fr 1fr 30px; gap: 6px; margin-bottom: 6px; }
+  textarea { min-height: 60px; }
+  .acc { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  details { margin-top: 18px; } summary { cursor: pointer; color: var(--acc); }
+  code { background: #11121a; padding: 1px 5px; border-radius: 4px; }
+</style></head>
+<body>
+  <div class="row"><div><h1>🔀 Mis recetas</h1><div class="muted">Cada receta dice qué sacar de una página y a dónde mandarlo.</div></div><button id="nueva" class="primary">+ Nueva receta</button></div>
+  <details><summary>¿Cómo se arma una receta?</summary>
+    <div class="card small" style="margin-top:8px;line-height:1.7">
+      <b>Campos:</b> cada dato que querés sacar. El "dónde" es un selector CSS (por ejemplo <code>h1</code> o <code>.precio</code>). Lo más fácil es usar "🎯 Nueva receta desde esta página" y hacer clic en lo que querés.<br>
+      Atajos: <code>@titulo</code> el título de la pestaña, <code>@url</code> la dirección, <code>@seleccion</code> el texto que tengas marcado, <code>@tabla</code> la primera tabla, <code>@meta:description</code> la descripción.<br>
+      <b>Texto final:</b> cómo querés que quede, usando los campos entre llaves: <code>Mirá esto: {producto} a ${precio}</code><br>
+      <b>Mandar a:</b> una dirección que se abre al usar la receta. <code>{texto}</code> es el texto final. Ej: <code>https://wa.me/?text={texto}</code><br>
+      <b>Completar en el destino:</b> si el sitio de destino tiene un formulario, poné el selector del casillero y qué escribir.
+    </div></details>
+  <div id="recetas" style="margin-top:18px"></div>
+  <div class="row"><button id="restaurar">Restaurar las de fábrica</button><span><button id="exportar">Exportar</button> <button id="importar">Importar</button><input type="file" id="file" accept=".json" hidden></span></div>
+  <script src="motor.js"></script>
+  <script src="recetas.js"></script>
+</body>
+</html>
